@@ -461,15 +461,42 @@ function ProductDetails() {
     }, 2500);
   };
 
-  const handleWhatsApp = () => {
-    const message = `Hello Vinoro Hampers! I am interested in ${product.name} (${formatPrice(product.price)}). Please share more details.`;
+  
+const handleWhatsApp = () => {
+  const message = `
+Hello Vinoro Hampers! 🌿
 
-    window.open(
-      `https://wa.me/919790578153?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
+I would like to customise this hamper.
+
+🎁 *Hamper Details*
+Name: ${product.name}
+Price: ₹${product.price.toLocaleString("en-IN")}
+Quantity: ${quantity}
+
+✨ *Current Products Included*
+${product.contents.map((item, index) => `${index + 1}. ${item}`).join("\n")}
+
+📦 *Current Packaging*
+${product.packaging.map((item) => `• ${item}`).join("\n")}
+
+🎉 *Ideal For*
+${product.occasions.map((item) => `• ${item}`).join("\n")}
+
+I would like to discuss customisation options.
+
+Please share the available choices and pricing.
+
+Thank you!
+  `.trim();
+
+  const whatsappURL = `https://wa.me/919790578153?text=${encodeURIComponent(message)}`;
+
+  window.open(
+    whatsappURL,
+    "_blank",
+    "noopener,noreferrer"
+  );
+};
 
   const currentIndex = products.findIndex(
     (item) => item.id === product.id

@@ -7,6 +7,7 @@ import {
   ShoppingBag,
   ArrowRight,
   ArrowUpRight,
+  MessageCircle,
   Plus,
   Check,
   Heart,
@@ -35,6 +36,42 @@ const images = [
   "/images/hamper-11.jpg",
   "/images/hamper-12.jpg"
 ];
+
+
+
+const sendCustomHamperToWhatsApp = () => {
+  const whatsappNumber = "919790578153";
+
+  const whatsappMessage = `
+Hello Vinoro Hampers! 🌿
+
+I would like to create a customised hamper.
+
+🎁 MY HAM​PER DETAILS
+
+Occasion: ${occasion}
+Hamper Size: ${size}
+Starting Price: ${formatPrice(customPrice)}
+
+💌 Personal Message:
+${message.trim() || "No personal message added yet."}
+
+I would like to discuss the available products, packaging and customisation options.
+
+Please contact me with the details and final pricing.
+
+Thank you!
+  `.trim();
+
+  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  window.open(
+    whatsappURL,
+    "_blank",
+    "noopener,noreferrer"
+  );
+};
+
 
 // ACTUAL VINORO BROCHURE PRODUCTS
 const productData = [
@@ -152,7 +189,7 @@ function Home() {
 
   const customPrice =
     size === "Mini" ? 1299 :
-    size === "Grande" ? 3999 : 2499;
+      size === "Grande" ? 3999 : 2499;
 
   const showToast = (text) => {
     setToast(text);
@@ -456,6 +493,7 @@ function Home() {
         </section>
 
         {/* CUSTOM HAMPER BUILDER */}
+
         <section className="builder section-wrap" id="builder">
           <div className="center-heading">
             <span className="eyebrow">A LITTLE MORE YOU, IN EVERY BOX</span>
@@ -465,6 +503,8 @@ function Home() {
 
           <div className="builder-grid">
             <div className="builder-left">
+
+              {/* STEP 01 - OCCASION */}
 
               <div className="builder-panel">
                 <div className="panel-heading">
@@ -487,15 +527,22 @@ function Home() {
                   ].map((item) => (
                     <button
                       key={item}
+                      type="button"
                       className={occasion === item ? "selected" : ""}
                       onClick={() => setOccasion(item)}
                     >
                       {item}
-                      {occasion === item ? <Check size={14} /> : <Plus size={14} />}
+                      {occasion === item ? (
+                        <Check size={14} />
+                      ) : (
+                        <Plus size={14} />
+                      )}
                     </button>
                   ))}
                 </div>
               </div>
+
+              {/* STEP 02 - HAMPER SIZE */}
 
               <div className="builder-panel">
                 <div className="panel-heading">
@@ -510,18 +557,23 @@ function Home() {
                   {["Mini", "Classic", "Grande"].map((item) => (
                     <button
                       key={item}
+                      type="button"
                       className={size === item ? "selected" : ""}
                       onClick={() => setSize(item)}
                     >
                       <b>{item}</b>
                       <small>
-                        {item === "Mini" ? "A little gesture" :
-                          item === "Classic" ? "The lovely middle" :
-                            "A grand gesture"}
+                        {item === "Mini"
+                          ? "A little gesture"
+                          : item === "Classic"
+                            ? "The lovely middle"
+                            : "A grand gesture"}
                       </small>
                     </button>
                   ))}
                 </div>
+
+                {/* STEP 03 - PERSONAL MESSAGE */}
 
                 <label className="field-label">
                   03 / 03 &nbsp; YOUR PERSONAL MESSAGE
@@ -534,33 +586,36 @@ function Home() {
                 />
               </div>
 
-              <div className="builder-bottom">
-                <div>
-                  <b>Have something specific in mind?</b>
-                  <span>We'd love to bring your idea to life.</span>
-                </div>
-                <button className="btn btn-dark" onClick={addCustomHamper}>
-                  Add my hamper <ArrowRight size={14} />
-                </button>
-              </div>
             </div>
+
+            {/* SUMMARY */}
 
             <aside className="builder-summary">
               <span className="eyebrow">YOUR VINORO CREATION</span>
-              <h3>One thoughtful<br /><em>gift, made yours.</em></h3>
+
+              <h3>
+                One thoughtful<br />
+                <em>gift, made yours.</em>
+              </h3>
+
               <p>
                 Your hamper, your way — a little something made
                 with intention and packed with care.
               </p>
 
               <div className="summary-row">
-                <span>Occasion</span><b>{occasion}</b>
+                <span>Occasion</span>
+                <b>{occasion}</b>
               </div>
+
               <div className="summary-row">
-                <span>Hamper size</span><b>{size}</b>
+                <span>Hamper size</span>
+                <b>{size}</b>
               </div>
+
               <div className="summary-row">
-                <span>Personal note</span><b>{message ? "Added" : "Not added yet"}</b>
+                <span>Personal note</span>
+                <b>{message.trim() ? "Added" : "Not added yet"}</b>
               </div>
 
               <div className="summary-total">
@@ -568,13 +623,25 @@ function Home() {
                 <b>{formatPrice(customPrice)}</b>
               </div>
 
-              <button className="btn btn-gold" onClick={addCustomHamper}>
-                Create your hamper <ArrowRight size={14} />
+              {/* WHATSAPP BUTTON */}
+
+              <button
+                type="button"
+                className="btn btn-gold"
+                onClick={sendCustomHamperToWhatsApp}
+              >
+                <MessageCircle size={17} />
+                Send on WhatsApp
+                <ArrowRight size={14} />
               </button>
-              <small>Final pricing may vary with your selections.</small>
+
+              <small>
+                Final pricing may vary with your selections.
+              </small>
             </aside>
           </div>
         </section>
+
 
         {/* PROMOTIONAL BANNER */}
         <section className="quote-banner">
@@ -723,7 +790,7 @@ function Home() {
         {/* BRAND STORY */}
         <section className="story section-wrap" id="story">
           <div className="story-image">
-            <img src={images[0]} alt="Vinoro curated hamper" loading="lazy" />
+            <img src={images[4]} alt="Vinoro curated hamper" loading="lazy" />
             <span>THOUGHTFULLY CURATED, ALWAYS</span>
           </div>
 
@@ -856,7 +923,7 @@ function Home() {
 
       <a
         className="whatsapp"
-        href="https://wa.me/919876543210"
+        href="https://wa.me/919790578153"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
