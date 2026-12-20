@@ -16,6 +16,7 @@ import {
   Mail,
   Phone
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "./context/CartContext";
 import "./App.css";
@@ -743,14 +744,14 @@ function Home() {
       )}
 
       <a
-        className="whatsapp"
-        href="https://wa.me/919876543210"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="WhatsApp"
-      >
-        ✳
-      </a>
+  className="whatsapp"
+  href="https://wa.me/919876543210"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp"
+>
+  <FaWhatsapp />
+</a>
     </div>
   );
 }
