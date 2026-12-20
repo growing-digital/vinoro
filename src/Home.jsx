@@ -869,10 +869,18 @@ function Home() {
       <footer className="footer">
         <div className="footer-main section-wrap">
           <div className="footer-brand">
-            <a href="#home" className="logo footer-logo">
-              <span className="logo-icon">v</span>
-              <span>vinoro<small>H A M P E R S</small></span>
-            </a>
+            <div className="brand-logo">
+  <img
+    src="/images/vinoro-logo.webp"
+    alt="Vinoro Hampers Logo"
+    className="brand-logo-image"
+  />
+
+  <div className="brand-text">
+    <h1 style={{ color: "#ffffff" }}>Vinoro Hampers</h1>
+    <p>ROOTED IN TAMIL NADU</p>
+  </div>
+</div>
 
             <h2>Gift with Vinoro.<br /><em>Let your gift say more.</em></h2>
             <p>
