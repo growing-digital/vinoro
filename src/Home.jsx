@@ -36,34 +36,98 @@ const images = [
   "/images/hamper-12.jpg"
 ];
 
-const products = [
-  ["The Little Luxuries Hamper", "Celebrations", 2499],
-  ["The Golden Hour Edit", "Festive", 3299],
-  ["The Slow Sunday Box", "Self Care", 1899],
-  ["A Little Thank You", "Thank You", 1499],
-  ["The Celebration Story", "Celebrations", 2799],
-  ["The Festive Table", "Festive", 3999],
-  ["The Little Sunshine", "Celebrations", 2199],
-  ["The Comfort Ritual", "Self Care", 2599],
-  ["The Gratitude Edit", "Thank You", 1699],
-  ["The Hostess Hamper", "Celebrations", 3499],
-  ["The Festive Keepsake", "Festive", 4299],
-  ["The Kindred Box", "Self Care", 2299]
-].map((item, index) => ({
+// ACTUAL VINORO BROCHURE PRODUCTS
+const productData = [
+  {
+    name: "The Little Joy Box",
+    category: "Gifting Collection",
+    price: 599,
+    tagline: "Small gift. Big feeling."
+  },
+  {
+    name: "The Wellness Whisper",
+    category: "Gifting Collection",
+    price: 799,
+    tagline: "Because wellbeing is the greatest gift."
+  },
+  {
+    name: "The Sweet Soul",
+    category: "Gifting Collection",
+    price: 999,
+    tagline: "Tamil Nadu's sweetest stories — gifted."
+  },
+  {
+    name: "The Desk Darling",
+    category: "Gifting Collection",
+    price: 1499,
+    tagline: "For the one who builds empires from their desk."
+  },
+  {
+    name: "The Glow Ritual",
+    category: "Gifting Collection",
+    price: 1999,
+    tagline: "Her everyday ritual, beautifully elevated."
+  },
+  {
+    name: "The Nature Lover",
+    category: "Gifting Collection",
+    price: 2499,
+    tagline: "For the one who chooses to live intentionally."
+  },
+  {
+    name: "The Royal Tamil",
+    category: "Gifting Collection",
+    price: 2999,
+    tagline: "Tamil Nadu's soul — curated for the ones who matter most."
+  },
+  {
+    name: "The Vinoro Signature",
+    category: "Gifting Collection",
+    price: 3999,
+    tagline: "When ordinary is simply not an option.",
+    tag: "ELITE LUXURY"
+  },
+  {
+    name: "The Nourish Box",
+    category: "Mumma Collection",
+    price: 2199,
+    tagline: "For the mother who gives everything — this is for her.",
+    tag: "MUMMA COLLECTION"
+  },
+  {
+    name: "Mom's Edition",
+    category: "Mumma Collection",
+    price: 3999,
+    tagline: "The most complete gift a new mother could ever receive.",
+    tag: "MUMMA COLLECTION"
+  },
+  {
+    name: "The Gentleman's Wellness Kit",
+    category: "Mumma Collection",
+    price: 1999,
+    tagline: "Crafted for the man who takes care of himself.",
+    tag: "WELLNESS COLLECTION"
+  },
+  {
+    name: "The Her Wellness Kit",
+    category: "Mumma Collection",
+    price: 1999,
+    tagline: "Everything she needs, beautifully packaged.",
+    tag: "WELLNESS COLLECTION"
+  }
+];
+
+const products = productData.map((product, index) => ({
   id: index + 1,
-  name: item[0],
-  category: item[1],
-  price: item[2],
+  ...product,
   image: images[index],
-  tag: "THOUGHTFULLY CURATED"
+  tag: product.tag || "THOUGHTFULLY CURATED"
 }));
 
 const categories = [
   "All Hampers",
-  "Celebrations",
-  "Festive",
-  "Self Care",
-  "Thank You"
+  "Gifting Collection",
+  "Mumma Collection"
 ];
 
 const formatPrice = (price) =>
@@ -100,6 +164,10 @@ function Home() {
     showToast("Added to your gifting bag");
   };
 
+  const openProduct = (product) => {
+    navigate(`/product/${product.id}`);
+  };
+
   const addCustomHamper = () => {
     handleAddToCart({
       id: `custom-${size}-${occasion}-${message.trim()}`,
@@ -132,17 +200,17 @@ function Home() {
       {/* NAVIGATION */}
       <header className="navbar">
         <div className="brand-logo">
-  <img
-    src="/images/vinoro-logo.webp"
-    alt="Vinoro Hampers Logo"
-    className="brand-logo-image"
-  />
+          <img
+            src="/images/vinoro-logo.webp"
+            alt="Vinoro Hampers Logo"
+            className="brand-logo-image"
+          />
 
-  <div className="brand-text">
-    <h1>Vinoro Hampers</h1>
-    <p>ROOTED IN TAMIL NADU</p>
-  </div>
-</div>
+          <div className="brand-text">
+            <h1>Vinoro Hampers</h1>
+            <p>ROOTED IN TAMIL NADU</p>
+          </div>
+        </div>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
@@ -291,12 +359,32 @@ function Home() {
           <div className="product-grid">
             {filteredProducts.map((product) => (
               <article className="product-card" key={product.id}>
-                <div className="product-image">
-                  <img src={product.image} alt={product.name} loading="lazy" />
+                <div
+                  className="product-image"
+                  onClick={() => openProduct(product)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openProduct(product);
+                    }
+                  }}
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                  />
+
                   <span className="product-tag">{product.tag}</span>
+
                   <button
                     className="quick-add"
-                    onClick={() => handleAddToCart(product)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleAddToCart(product);
+                    }}
                     aria-label={`Add ${product.name} to bag`}
                   >
                     <Plus size={17} />
@@ -309,17 +397,23 @@ function Home() {
                     <b>{formatPrice(product.price)}</b>
                   </div>
 
-                  <h3>{product.name}</h3>
+                  <h3
+                    onClick={() => openProduct(product)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") openProduct(product);
+                    }}
+                  >
+                    {product.name}
+                  </h3>
 
-                  <p>
-                    A thoughtful collection, beautifully put
-                    together for moments worth remembering.
-                  </p>
+                  <p>{product.tagline}</p>
 
                   <div className="product-footer">
                     <span>✳ Carefully curated</span>
-                    <button onClick={() => handleAddToCart(product)}>
-                      Add to bag <ArrowUpRight size={13} />
+                    <button onClick={() => openProduct(product)}>
+                      View hamper <ArrowUpRight size={13} />
                     </button>
                   </div>
                 </div>
@@ -503,18 +597,30 @@ function Home() {
               <span className="eyebrow">FOR EVERY KIND OF CELEBRATION</span>
               <h2>Good things, <em>beautifully shared.</em></h2>
             </div>
-            <p>Curated collections for the people<br />and moments you hold close.</p>
+            <p>
+              Curated collections for the people
+              <br />and moments you hold close.
+            </p>
           </div>
 
           <div className="featured-grid">
-            {[products[6], products[9], products[2], products[5]].map((product) => (
-              <article className="featured-card" key={product.id}>
+            {[products[6], products[9], products[2], products[7]].map((product) => (
+              <article
+                className="featured-card"
+                key={product.id}
+                onClick={() => openProduct(product)}
+              >
                 <img src={product.image} alt={product.name} loading="lazy" />
                 <div>
                   <span>{product.category.toUpperCase()}</span>
                   <h3>{product.name}</h3>
-                  <p>A considered collection for a moment worth celebrating.</p>
-                  <button onClick={() => handleAddToCart(product)}>
+                  <p>{product.tagline}</p>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openProduct(product);
+                    }}
+                  >
                     Explore hamper <ArrowUpRight size={13} />
                   </button>
                 </div>
@@ -749,14 +855,14 @@ function Home() {
       )}
 
       <a
-  className="whatsapp"
-  href="https://wa.me/919876543210"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Chat with us on WhatsApp"
->
-  <FaWhatsapp />
-</a>
+        className="whatsapp"
+        href="https://wa.me/919876543210"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+      >
+        <FaWhatsapp />
+      </a>
     </div>
   );
 }
