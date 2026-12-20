@@ -36,14 +36,13 @@ export default function Bag() {
       </div>
 
       <header className="bag-navbar">
-        <Link to="/" className="logo">
-          <span className="logo-icon">v</span>
-          <span>
-            vinoro
-            <small>H A M P E R S</small>
-          </span>
-        </Link>
-
+       <Link to="/" className="logo">
+  <img
+    src={`${import.meta.env.BASE_URL}images/vinoro-logo.webp`}
+    alt="Vinoro Hampers"
+    className="vinoro-logo"
+  />
+</Link>
         <Link to="/" className="bag-back">
           <ArrowLeft size={15} />
           Continue shopping

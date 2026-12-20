@@ -131,13 +131,18 @@ function Home() {
 
       {/* NAVIGATION */}
       <header className="navbar">
-        <a href="#home" className="logo">
-          <span className="logo-icon">v</span>
-          <span>
-            vinoro
-            <small>H A M P E R S</small>
-          </span>
-        </a>
+        <div className="brand-logo">
+  <img
+    src="/images/vinoro-logo.webp"
+    alt="Vinoro Hampers Logo"
+    className="brand-logo-image"
+  />
+
+  <div className="brand-text">
+    <h1>Vinoro Hampers</h1>
+    <p>ROOTED IN TAMIL NADU</p>
+  </div>
+</div>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
