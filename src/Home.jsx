@@ -1,0 +1,758 @@
+
+import React, { useState } from "react";
+import {
+  Menu,
+  X,
+  Gift,
+  ShoppingBag,
+  ArrowRight,
+  ArrowUpRight,
+  Plus,
+  Check,
+  Heart,
+  Leaf,
+  Sparkles,
+  Instagram,
+  Mail,
+  Phone
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useCart } from "./context/CartContext";
+import "./App.css";
+
+const images = [
+  "/images/hamper-01.jpg",
+  "/images/hamper-02.jpg",
+  "/images/hamper-03.jpg",
+  "/images/hamper-04.jpg",
+  "/images/hamper-05.jpg",
+  "/images/hamper-06.jpg",
+  "/images/hamper-07.jpg",
+  "/images/hamper-08.jpg",
+  "/images/hamper-09.jpg",
+  "/images/hamper-10.jpg",
+  "/images/hamper-11.jpg",
+  "/images/hamper-12.jpg"
+];
+
+const products = [
+  ["The Little Luxuries Hamper", "Celebrations", 2499],
+  ["The Golden Hour Edit", "Festive", 3299],
+  ["The Slow Sunday Box", "Self Care", 1899],
+  ["A Little Thank You", "Thank You", 1499],
+  ["The Celebration Story", "Celebrations", 2799],
+  ["The Festive Table", "Festive", 3999],
+  ["The Little Sunshine", "Celebrations", 2199],
+  ["The Comfort Ritual", "Self Care", 2599],
+  ["The Gratitude Edit", "Thank You", 1699],
+  ["The Hostess Hamper", "Celebrations", 3499],
+  ["The Festive Keepsake", "Festive", 4299],
+  ["The Kindred Box", "Self Care", 2299]
+].map((item, index) => ({
+  id: index + 1,
+  name: item[0],
+  category: item[1],
+  price: item[2],
+  image: images[index],
+  tag: "THOUGHTFULLY CURATED"
+}));
+
+const categories = [
+  "All Hampers",
+  "Celebrations",
+  "Festive",
+  "Self Care",
+  "Thank You"
+];
+
+const formatPrice = (price) =>
+  "₹" + Number(price).toLocaleString("en-IN");
+
+function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [category, setCategory] = useState("All Hampers");
+  const [occasion, setOccasion] = useState("Birthday or celebration");
+  const [size, setSize] = useState("Classic");
+  const [message, setMessage] = useState("");
+  const [toast, setToast] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const navigate = useNavigate();
+  const { cartCount, addToCart } = useCart();
+
+  const filteredProducts =
+    category === "All Hampers"
+      ? products
+      : products.filter((product) => product.category === category);
+
+  const customPrice =
+    size === "Mini" ? 1299 :
+    size === "Grande" ? 3999 : 2499;
+
+  const showToast = (text) => {
+    setToast(text);
+    window.setTimeout(() => setToast(""), 2000);
+  };
+
+  const handleAddToCart = (product) => {
+    addToCart(product);
+    showToast("Added to your gifting bag");
+  };
+
+  const addCustomHamper = () => {
+    handleAddToCart({
+      id: `custom-${size}-${occasion}-${message.trim()}`,
+      name: `Custom ${size} Hamper`,
+      price: customPrice,
+      image: images[0],
+      occasion,
+      message: message.trim(),
+      size,
+      custom: true
+    });
+  };
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth"
+    });
+    setMenuOpen(false);
+  };
+
+  return (
+    <div className="website">
+
+      {/* TOP BAR */}
+      <div className="topbar">
+        <span>✳ THOUGHTFUL GIFTING, BEAUTIFULLY CURATED</span>
+        <span>MADE WITH LOVE IN TAMIL NADU · FREE GIFT NOTE</span>
+      </div>
+
+      {/* NAVIGATION */}
+      <header className="navbar">
+        <a href="#home" className="logo">
+          <span className="logo-icon">v</span>
+          <span>
+            vinoro
+            <small>H A M P E R S</small>
+          </span>
+        </a>
+
+        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+          <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+          <a href="#collection" onClick={() => setMenuOpen(false)}>Shop Hampers</a>
+          <a href="#builder" onClick={() => setMenuOpen(false)}>Build a Hamper</a>
+          <a href="#story" onClick={() => setMenuOpen(false)}>Our Story</a>
+          <a href="#corporate" onClick={() => setMenuOpen(false)}>Corporate</a>
+        </nav>
+
+        <div className="nav-actions">
+          <button className="nav-cta" onClick={() => scrollTo("collection")}>
+            Explore gifts <ArrowUpRight size={14} />
+          </button>
+
+          <button
+            className="cart-button"
+            onClick={() => navigate("/bag")}
+            aria-label="Open shopping bag"
+          >
+            <ShoppingBag size={16} />
+            {cartCount}
+          </button>
+
+          <button
+            className="menu-button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+
+      <main>
+
+        {/* HERO */}
+        <section className="hero section-wrap" id="home">
+          <div className="hero-content">
+            <span className="eyebrow">
+              <i /> THE ART OF GIVING, REIMAGINED
+            </span>
+
+            <h1>
+              Rooted in <em>Tamil Nadu.</em>
+              <br />
+              Crafted for <em>meaning.</em>
+            </h1>
+
+            <p>
+              Thoughtfully curated hampers that bring together
+              beautiful finds, local treasures and the joy of giving.
+              Every detail has a little story to tell.
+            </p>
+
+            <div className="hero-buttons">
+              <button className="btn btn-dark" onClick={() => scrollTo("collection")}>
+                Explore hampers <ArrowRight size={15} />
+              </button>
+
+              <button className="btn btn-outline" onClick={() => scrollTo("builder")}>
+                Create your own <ArrowUpRight size={15} />
+              </button>
+            </div>
+
+            <div className="hero-note">
+              <span><Leaf size={18} /></span>
+              <p>
+                Thoughtfully chosen. Beautifully presented.
+                <b>Made to be remembered.</b>
+              </p>
+            </div>
+          </div>
+
+          <div className="hero-gallery">
+            <div className="hero-main-image">
+              <img src={images[0]} alt="Vinoro hamper" />
+              <div className="image-stamp">
+                A GIFT
+                <br /> WITH A
+                <br /><em>story</em>
+              </div>
+            </div>
+
+            <div className="hero-side-image">
+              <img src={images[1]} alt="Gift collection" />
+              <span>THE LITTLE THINGS MATTER</span>
+            </div>
+
+            <div className="hero-side-image">
+              <img src={images[2]} alt="Curated gift box" />
+              <span>GIVE A LITTLE MORE MEANING</span>
+            </div>
+          </div>
+        </section>
+
+        {/* HIGHLIGHTS */}
+        <section className="highlights">
+          <div className="highlight">
+            <h3>100%</h3>
+            <b>Thoughtfully curated</b>
+            <span>Every detail matters</span>
+          </div>
+          <div className="highlight">
+            <h3>Woman-Led</h3>
+            <b>Made with purpose</b>
+            <span>Rooted in local love</span>
+          </div>
+          <div className="highlight">
+            <h3>24–48 hrs</h3>
+            <b>Personalised gifting</b>
+            <span>Made just for them</span>
+          </div>
+          <div className="highlight">
+            <h3>Pan-India</h3>
+            <b>Delivery available</b>
+            <span>From us, with care</span>
+          </div>
+        </section>
+
+        {/* PRODUCT COLLECTION */}
+        <section className="collection section-wrap" id="collection">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">A LITTLE SOMETHING FOR EVERY MOMENT</span>
+              <h2>Made to be <em>remembered.</em></h2>
+            </div>
+            <p>
+              Thoughtful gifts for all the moments
+              <br />that deserve a little more meaning.
+            </p>
+          </div>
+
+          <div className="category-filter">
+            <span>FIND YOUR KIND OF GIFT</span>
+            {categories.map((item) => (
+              <button
+                key={item}
+                className={category === item ? "active" : ""}
+                onClick={() => setCategory(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <div className="product-grid">
+            {filteredProducts.map((product) => (
+              <article className="product-card" key={product.id}>
+                <div className="product-image">
+                  <img src={product.image} alt={product.name} loading="lazy" />
+                  <span className="product-tag">{product.tag}</span>
+                  <button
+                    className="quick-add"
+                    onClick={() => handleAddToCart(product)}
+                    aria-label={`Add ${product.name} to bag`}
+                  >
+                    <Plus size={17} />
+                  </button>
+                </div>
+
+                <div className="product-info">
+                  <div className="product-meta">
+                    <span>{product.category.toUpperCase()}</span>
+                    <b>{formatPrice(product.price)}</b>
+                  </div>
+
+                  <h3>{product.name}</h3>
+
+                  <p>
+                    A thoughtful collection, beautifully put
+                    together for moments worth remembering.
+                  </p>
+
+                  <div className="product-footer">
+                    <span>✳ Carefully curated</span>
+                    <button onClick={() => handleAddToCart(product)}>
+                      Add to bag <ArrowUpRight size={13} />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* GIFT MESSAGE */}
+        <section className="message-section">
+          <div className="message-layout section-wrap">
+            <div className="message-copy">
+              <span className="eyebrow">A NOTE FROM THE HEART</span>
+              <h2>
+                Not sure what to
+                <br />say? <em>We'll help.</em>
+              </h2>
+              <p>
+                Sometimes the right words are the hardest part.
+                Tell us a little about your person and we'll help
+                you find a message that feels just right.
+              </p>
+              <button className="btn btn-dark" onClick={() => scrollTo("builder")}>
+                Personalise your gift <ArrowRight size={14} />
+              </button>
+            </div>
+
+            <div className="gift-letter">
+              <div className="letter-heading">
+                A LITTLE NOTE, JUST FOR YOU <span>✳</span>
+              </div>
+              <p>
+                For all that you do, for all that you are —
+                a little something to remind you how special you are.
+              </p>
+              <div className="letter-lines" />
+              <div className="letter-signature">With love, <em>Vinoro</em></div>
+            </div>
+          </div>
+        </section>
+
+        {/* CUSTOM HAMPER BUILDER */}
+        <section className="builder section-wrap" id="builder">
+          <div className="center-heading">
+            <span className="eyebrow">A LITTLE MORE YOU, IN EVERY BOX</span>
+            <h2>Your hamper, <em>your way.</em></h2>
+            <p>Make it personal. Make it memorable. Make it theirs.</p>
+          </div>
+
+          <div className="builder-grid">
+            <div className="builder-left">
+
+              <div className="builder-panel">
+                <div className="panel-heading">
+                  <div>
+                    <span>01 / 03</span>
+                    <h3>Start with the feeling</h3>
+                  </div>
+                  <Gift />
+                </div>
+
+                <p>What are we celebrating?</p>
+
+                <div className="occasion-grid">
+                  {[
+                    "Birthday or celebration",
+                    "A heartfelt thank you",
+                    "Festive moments",
+                    "Just because",
+                    "A little self-care"
+                  ].map((item) => (
+                    <button
+                      key={item}
+                      className={occasion === item ? "selected" : ""}
+                      onClick={() => setOccasion(item)}
+                    >
+                      {item}
+                      {occasion === item ? <Check size={14} /> : <Plus size={14} />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="builder-panel">
+                <div className="panel-heading">
+                  <div>
+                    <span>02 / 03</span>
+                    <h3>Choose your hamper size</h3>
+                  </div>
+                  <Gift />
+                </div>
+
+                <div className="size-grid">
+                  {["Mini", "Classic", "Grande"].map((item) => (
+                    <button
+                      key={item}
+                      className={size === item ? "selected" : ""}
+                      onClick={() => setSize(item)}
+                    >
+                      <b>{item}</b>
+                      <small>
+                        {item === "Mini" ? "A little gesture" :
+                          item === "Classic" ? "The lovely middle" :
+                            "A grand gesture"}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+
+                <label className="field-label">
+                  03 / 03 &nbsp; YOUR PERSONAL MESSAGE
+                </label>
+
+                <textarea
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Write a little note to go with your gift..."
+                />
+              </div>
+
+              <div className="builder-bottom">
+                <div>
+                  <b>Have something specific in mind?</b>
+                  <span>We'd love to bring your idea to life.</span>
+                </div>
+                <button className="btn btn-dark" onClick={addCustomHamper}>
+                  Add my hamper <ArrowRight size={14} />
+                </button>
+              </div>
+            </div>
+
+            <aside className="builder-summary">
+              <span className="eyebrow">YOUR VINORO CREATION</span>
+              <h3>One thoughtful<br /><em>gift, made yours.</em></h3>
+              <p>
+                Your hamper, your way — a little something made
+                with intention and packed with care.
+              </p>
+
+              <div className="summary-row">
+                <span>Occasion</span><b>{occasion}</b>
+              </div>
+              <div className="summary-row">
+                <span>Hamper size</span><b>{size}</b>
+              </div>
+              <div className="summary-row">
+                <span>Personal note</span><b>{message ? "Added" : "Not added yet"}</b>
+              </div>
+
+              <div className="summary-total">
+                <span>Your starting point</span>
+                <b>{formatPrice(customPrice)}</b>
+              </div>
+
+              <button className="btn btn-gold" onClick={addCustomHamper}>
+                Create your hamper <ArrowRight size={14} />
+              </button>
+              <small>Final pricing may vary with your selections.</small>
+            </aside>
+          </div>
+        </section>
+
+        {/* PROMOTIONAL BANNER */}
+        <section className="quote-banner">
+          <span className="eyebrow">A LITTLE LOVE GOES A LONG WAY</span>
+          <h2>
+            Everyone gets the baby.
+            <br /><em>Vinoro gifts the mother.</em>
+          </h2>
+          <p>
+            Because the people who care for everyone deserve
+            <br />to feel cared for, too.
+          </p>
+          <span className="quote-mark">✳ MADE WITH MEANING ✳</span>
+        </section>
+
+        {/* FEATURED PRODUCTS */}
+        <section className="featured section-wrap">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">FOR EVERY KIND OF CELEBRATION</span>
+              <h2>Good things, <em>beautifully shared.</em></h2>
+            </div>
+            <p>Curated collections for the people<br />and moments you hold close.</p>
+          </div>
+
+          <div className="featured-grid">
+            {[products[6], products[9], products[2], products[5]].map((product) => (
+              <article className="featured-card" key={product.id}>
+                <img src={product.image} alt={product.name} loading="lazy" />
+                <div>
+                  <span>{product.category.toUpperCase()}</span>
+                  <h3>{product.name}</h3>
+                  <p>A considered collection for a moment worth celebrating.</p>
+                  <button onClick={() => handleAddToCart(product)}>
+                    Explore hamper <ArrowUpRight size={13} />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* CORPORATE GIFTING */}
+        <section className="corporate-section" id="corporate">
+          <div className="corporate-layout section-wrap">
+            <div className="corporate-copy">
+              <span className="eyebrow">A THOUGHTFUL WAY TO SAY THANK YOU</span>
+              <h2>
+                Purposeful gifting.
+                <br /><em>Exceptional connections.</em>
+              </h2>
+              <p>
+                Make your brand part of someone's favourite moment.
+                Thoughtfully curated corporate hampers for teams,
+                clients and the people who make your business what it is.
+              </p>
+
+              <div className="benefits">
+                <span><Check /> Custom branding & notes</span>
+                <span><Check /> Bulk gifting made easy</span>
+                <span><Check /> Curated to your budget</span>
+                <span><Check /> Delivered with care</span>
+              </div>
+
+              <div className="bulk-note">
+                <b>10–1000+</b>
+                <span>One meaningful gift or a thousand.<br />We'll make every one feel personal.</span>
+              </div>
+            </div>
+
+            <form
+              className="corporate-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSubmitted(true);
+              }}
+            >
+              <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
+              <h3>Corporate hamper<br />enquiry</h3>
+
+              <div className="form-row">
+                <label>
+                  Your name
+                  <input required placeholder="Full name" />
+                </label>
+                <label>
+                  Work email
+                  <input required type="email" placeholder="name@company.com" />
+                </label>
+              </div>
+
+              <label>
+                Company name
+                <input placeholder="Your organisation" />
+              </label>
+
+              <div className="form-row">
+                <label>
+                  Quantity
+                  <select defaultValue="">
+                    <option value="" disabled>Select quantity</option>
+                    <option>10–25</option>
+                    <option>26–100</option>
+                    <option>101–500</option>
+                    <option>500+</option>
+                  </select>
+                </label>
+                <label>
+                  Budget per hamper
+                  <select defaultValue="">
+                    <option value="" disabled>Select budget</option>
+                    <option>Under ₹1,500</option>
+                    <option>₹1,500–₹3,000</option>
+                    <option>₹3,000–₹5,000</option>
+                    <option>₹5,000+</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                Tell us a little more
+                <textarea rows="3" placeholder="Occasion, delivery date, requirements..." />
+              </label>
+
+              <button className="btn btn-dark" type="submit">
+                {submitted ? "Enquiry received!" : "Send your enquiry"}
+                <ArrowRight size={14} />
+              </button>
+              <small>Connect this form to your email or backend before launch.</small>
+            </form>
+          </div>
+        </section>
+
+        {/* BRAND STORY */}
+        <section className="story section-wrap" id="story">
+          <div className="story-image">
+            <img src={images[0]} alt="Vinoro curated hamper" loading="lazy" />
+            <span>THOUGHTFULLY CURATED, ALWAYS</span>
+          </div>
+
+          <div className="story-content">
+            <span className="eyebrow">MORE THAN WHAT'S INSIDE THE BOX</span>
+            <h2>
+              We don't just sell ready-made gift boxes.
+              <br /><em>We make gifting personal.</em>
+            </h2>
+            <p>
+              At Vinoro, we believe every gift is a chance to make
+              someone feel seen. That's why we bring together
+              thoughtful products, local inspiration and little
+              details that turn a box into a moment.
+            </p>
+
+            <div className="story-points">
+              <div><Leaf /><b>Rooted in local love</b><small>Inspired by makers and finds around us.</small></div>
+              <div><Heart /><b>Thought behind every detail</b><small>Nothing is added just to fill a box.</small></div>
+              <div><Sparkles /><b>Made to feel special</b><small>Because unwrapping is part of the gift.</small></div>
+              <div><Gift /><b>Ready to make them smile</b><small>From the first ribbon to the final note.</small></div>
+            </div>
+
+            <button className="btn btn-dark" onClick={() => scrollTo("collection")}>
+              Find a thoughtful gift <ArrowRight size={14} />
+            </button>
+          </div>
+        </section>
+
+        {/* VINORO PROMISE */}
+        <section className="promise section-wrap">
+          <div className="center-heading">
+            <span className="eyebrow">THE VINORO PROMISE</span>
+            <h2>The thought is in <em>every detail.</em></h2>
+            <p>
+              We believe a good gift should feel special before it's even opened.
+              <br />Here's what goes into every Vinoro hamper.
+            </p>
+          </div>
+
+          <div className="promise-grid">
+            {[
+              ["01", "Thoughtfully curated", "Only things we'd be genuinely happy to give someone we love."],
+              ["02", "Local at heart", "Celebrating thoughtful finds, local inspiration and makers."],
+              ["03", "Personal by design", "Little touches that make your gift feel like it came from you."],
+              ["04", "Beautifully presented", "From the first look to the final ribbon, every detail matters."],
+              ["05", "Made for the moment", "For milestones, everyday kindness and everything between."],
+              ["06", "Care all the way", "Packed thoughtfully and delivered with the same care."]
+            ].map((item) => (
+              <div className="promise-item" key={item[0]}>
+                <span>{item[0]}</span>
+                <h3>{item[1]}</h3>
+                <p>{item[2]}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="promise-bottom">
+            <div>
+              <b>For people who make life lovely.</b>
+              <p>For all the little reasons and the big ones, too.</p>
+              <button className="btn btn-dark" onClick={() => scrollTo("collection")}>
+                Shop with meaning <ArrowRight size={13} />
+              </button>
+            </div>
+            <p>
+              Every Vinoro hamper begins with one simple thought:
+              how can we make someone feel special today?
+            </p>
+          </div>
+        </section>
+
+      </main>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <div className="footer-main section-wrap">
+          <div className="footer-brand">
+            <a href="#home" className="logo footer-logo">
+              <span className="logo-icon">v</span>
+              <span>vinoro<small>H A M P E R S</small></span>
+            </a>
+
+            <h2>Gift with Vinoro.<br /><em>Let your gift say more.</em></h2>
+            <p>
+              Thoughtful gifting, rooted in Tamil Nadu.
+              <br />Made to be remembered.
+            </p>
+
+            <div className="footer-buttons">
+              <button className="btn btn-gold" onClick={() => scrollTo("collection")}>
+                Shop thoughtful hampers <ArrowRight size={13} />
+              </button>
+              <button className="btn footer-outline" onClick={() => scrollTo("corporate")}>
+                Corporate gifting <ArrowUpRight size={13} />
+              </button>
+            </div>
+          </div>
+
+          <div className="footer-links">
+            <div>
+              <b>EXPLORE</b>
+              <a href="#collection">Shop all hampers</a>
+              <a href="#builder">Build your hamper</a>
+              <a href="#story">Our story</a>
+              <a href="#corporate">Corporate gifting</a>
+            </div>
+            <div>
+              <b>GET IN TOUCH</b>
+              <a href="mailto:hello@vinoro.in"><Mail /> hello@vinoro.in</a>
+              <a href="tel:+919876543210"><Phone /> +91 98765 43210</a>
+              <a href="#home">Tamil Nadu, India</a>
+              <a href="#instagram"><Instagram /> Instagram</a>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom section-wrap">
+          <span>© 2026 Vinoro Hampers. All rights reserved.</span>
+          <span>MADE WITH INTENTION · MADE WITH LOVE</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </footer>
+
+      {toast && (
+        <div className="toast">
+          <Check size={15} /> {toast}
+        </div>
+      )}
+
+      <a
+        className="whatsapp"
+        href="https://wa.me/919876543210"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="WhatsApp"
+      >
+        ✳
+      </a>
+    </div>
+  );
+}
+
+export default Home;
