@@ -20,6 +20,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "./context/CartContext";
+import emailjs from "@emailjs/browser";
 import "./App.css";
 
 const images = [
@@ -72,6 +73,32 @@ Thank you!
   );
 };
 
+
+const sendCorporateEnquiry = async (e) => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+
+  try {
+    await emailjs.sendForm(
+      "YOUR_SERVICE_ID",
+      "YOUR_TEMPLATE_ID",
+      form,
+      {
+        publicKey: "YOUR_PUBLIC_KEY",
+      }
+    );
+
+    setSubmitted(true);
+    form.reset();
+
+    alert("Your enquiry has been sent successfully!");
+
+  } catch (error) {
+    console.error("Email error:", error);
+    alert("Unable to send your enquiry. Please try again.");
+  }
+};
 
 // ACTUAL VINORO BROCHURE PRODUCTS
 const productData = [
@@ -697,95 +724,272 @@ function Home() {
         </section>
 
         {/* CORPORATE GIFTING */}
-        <section className="corporate-section" id="corporate">
-          <div className="corporate-layout section-wrap">
-            <div className="corporate-copy">
-              <span className="eyebrow">A THOUGHTFUL WAY TO SAY THANK YOU</span>
-              <h2>
-                Purposeful gifting.
-                <br /><em>Exceptional connections.</em>
-              </h2>
-              <p>
-                Make your brand part of someone's favourite moment.
-                Thoughtfully curated corporate hampers for teams,
-                clients and the people who make your business what it is.
-              </p>
+       
+<section className="corporate-section" id="corporate">
+  <div className="corporate-layout section-wrap">
+    <div className="corporate-copy">
+      <span className="eyebrow">A THOUGHTFUL WAY TO SAY THANK YOU</span>
+      <h2>
+        Purposeful gifting.
+        <br /><em>Exceptional connections.</em>
+      </h2>
+      <p>
+        Make your brand part of someone's favourite moment.
+        Thoughtfully curated corporate hampers for teams,
+        clients and the people who make your business what it is.
+      </p>
 
-              <div className="benefits">
-                <span><Check /> Custom branding & notes</span>
-                <span><Check /> Bulk gifting made easy</span>
-                <span><Check /> Curated to your budget</span>
-                <span><Check /> Delivered with care</span>
-              </div>
+      <div className="benefits">
+        <span><Check /> Custom branding &amp; notes</span>
+        <span><Check /> Bulk gifting made easy</span>
+        <span><Check /> Curated to your budget</span>
+        <span><Check /> Delivered with care</span>
+      </div>
 
-              <div className="bulk-note">
-                <b>10–1000+</b>
-                <span>One meaningful gift or a thousand.<br />We'll make every one feel personal.</span>
-              </div>
-            </div>
+      <div className="bulk-note">
+        <b>10–1000+</b>
+        <span>
+          One meaningful gift or a thousand.
+          <br />We'll make every one feel personal.
+        </span>
+      </div>
+    </div>
 
-            <form
-              className="corporate-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitted(true);
-              }}
-            >
-              <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
-              <h3>Corporate hamper<br />enquiry</h3>
+    <form
+      className="corporate-form"
+      onSubmit={(e) => {
+        e.preventDefault();
 
-              <div className="form-row">
-                <label>
-                  Your name
-                  <input required placeholder="Full name" />
-                </label>
-                <label>
-                  Work email
-                  <input required type="email" placeholder="name@company.com" />
-                </label>
-              </div>
+        const form = e.currentTarget;
+        const formData = new FormData(form);
 
-              <label>
-                Company name
-                <input placeholder="Your organisation" />
-              </label>
+        const name = formData.get("name");
+        const email = formData.get("email");
+        const company = formData.get("company");
+        const quantity = formData.get("quantity");
+        const budget = formData.get("budget");
+        const message = formData.get("message");
 
-              <div className="form-row">
-                <label>
-                  Quantity
-                  <select defaultValue="">
-                    <option value="" disabled>Select quantity</option>
-                    <option>10–25</option>
-                    <option>26–100</option>
-                    <option>101–500</option>
-                    <option>500+</option>
-                  </select>
-                </label>
-                <label>
-                  Budget per hamper
-                  <select defaultValue="">
-                    <option value="" disabled>Select budget</option>
-                    <option>Under ₹1,500</option>
-                    <option>₹1,500–₹3,000</option>
-                    <option>₹3,000–₹5,000</option>
-                    <option>₹5,000+</option>
-                  </select>
-                </label>
-              </div>
+        const subject = `Corporate Hamper Enquiry - ${company || name}`;
 
-              <label>
-                Tell us a little more
-                <textarea rows="3" placeholder="Occasion, delivery date, requirements..." />
-              </label>
+        const body = `
+Hello Vinoro Hampers,
 
-              <button className="btn btn-dark" type="submit">
-                {submitted ? "Enquiry received!" : "Send your enquiry"}
-                <ArrowRight size={14} />
-              </button>
-              <small>Connect this form to your email or backend before launch.</small>
-            </form>
-          </div>
-        </section>
+I would like to enquire about corporate hampers.
+
+CUSTOMER DETAILS
+Name: ${name}
+Work Email: ${email}
+Company: ${company || "Not provided"}
+
+HAMPER REQUIREMENTS
+Quantity: ${quantity}
+Budget per Hamper: ${budget}
+
+Additional Details:
+${message || "No additional details provided."}
+
+Please contact me with further details.
+
+Thank you.
+        `.trim();
+
+        const mailtoLink =
+          `mailto:keerthivasanclg@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailtoLink;
+
+        setSubmitted(true);
+      }}
+    >
+      <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
+      <h3>Corporate hamper<br />enquiry</h3>
+
+      <div className="form-row">
+        <label>
+          Your name
+          <input
+            name="name"
+            required
+            placeholder="Full name"
+          />
+        </label>
+
+        <label>
+          Work email
+          <input
+            name="email"
+            required
+            type="email"
+            placeholder="name@company.com"
+          />
+        </label>
+      </div>
+
+      <label>
+        Company name
+        <input
+          name="company"
+          placeholder="Your organisation"
+        />
+      </label>
+
+      <div className="form-row">
+        <label>
+          Quantity
+          <select name="quantity" defaultValue="" required>
+            <option value="" disabled>Select quantity</option>
+            <option>10–25</option>
+            <option>26–100</option>
+            <option>101–500</option>
+            <option>500+</option>
+          </select>
+        </label>
+
+        <label>
+          Budget per hamper
+          <select name="budget" defaultValue="" required>
+            <option value="" disabled>Select budget</option>
+            <option>Under ₹1,500</option>
+            <option>₹1,500–₹3,000</option>
+            <option>₹3,000–₹5,000</option>
+            <option>₹5,000+</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Tell us a little more
+        <textarea
+          name="message"
+          rows="3"
+          placeholder="Occasion, delivery date, requirements..."
+        />
+      </label>
+
+      <button className="btn btn-dark" type="submit">
+        {submitted ? "Open email again" : "Send your enquiry"}
+        <ArrowRight size={14} />
+      </button>
+
+      <small>
+        Your enquiry will be prepared for vinorohampers@gmail.com.
+      </small>
+    </form>
+<form
+  className="corporate-form"
+  onSubmit={async (e) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    try {
+      submitButton.disabled = true;
+
+      await emailjs.sendForm(
+        "YOUR_SERVICE_ID",
+        "YOUR_TEMPLATE_ID",
+        form,
+        {
+          publicKey: "YOUR_PUBLIC_KEY",
+        }
+      );
+
+      setSubmitted(true);
+      form.reset();
+
+    } catch (error) {
+      console.error("Email sending failed:", error);
+      alert("Unable to send your enquiry. Please try again.");
+    } finally {
+      submitButton.disabled = false;
+    }
+  }}
+>
+  <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
+  <h3>Corporate hamper<br />enquiry</h3>
+
+  <div className="form-row">
+    <label>
+      Your name
+      <input
+        name="name"
+        required
+        placeholder="Full name"
+      />
+    </label>
+
+    <label>
+      Work email
+      <input
+        name="email"
+        required
+        type="email"
+        placeholder="name@company.com"
+      />
+    </label>
+  </div>
+
+  <label>
+    Company name
+    <input
+      name="company"
+      placeholder="Your organisation"
+    />
+  </label>
+
+  <div className="form-row">
+    <label>
+      Quantity
+      <select name="quantity" defaultValue="" required>
+        <option value="" disabled>Select quantity</option>
+        <option>10–25</option>
+        <option>26–100</option>
+        <option>101–500</option>
+        <option>500+</option>
+      </select>
+    </label>
+
+    <label>
+      Budget per hamper
+      <select name="budget" defaultValue="" required>
+        <option value="" disabled>Select budget</option>
+        <option>Under ₹1,500</option>
+        <option>₹1,500–₹3,000</option>
+        <option>₹3,000–₹5,000</option>
+        <option>₹5,000+</option>
+      </select>
+    </label>
+  </div>
+
+  <label>
+    Tell us a little more
+    <textarea
+      name="message"
+      rows="3"
+      placeholder="Occasion, delivery date, requirements..."
+    />
+  </label>
+
+  <button className="btn btn-dark" type="submit">
+    {submitted ? "Send another enquiry" : "Send your enquiry"}
+    <ArrowRight size={14} />
+  </button>
+
+  <small>
+    Your enquiry will be sent to vinorohampers@gmail.com.
+  </small>
+
+  {submitted && (
+    <p className="success-message">
+      Thank you! Your enquiry has been sent successfully.
+    </p>
+  )}
+</form>
+
+  </div>
+</section>
 
         {/* BRAND STORY */}
         <section className="story section-wrap" id="story">
