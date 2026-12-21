@@ -38,68 +38,6 @@ const images = [
   "/images/hamper-12.jpg"
 ];
 
-
-
-const sendCustomHamperToWhatsApp = () => {
-  const whatsappNumber = "919790578153";
-
-  const whatsappMessage = `
-Hello Vinoro Hampers! 🌿
-
-I would like to create a customised hamper.
-
-🎁 MY HAM​PER DETAILS
-
-Occasion: ${occasion}
-Hamper Size: ${size}
-Starting Price: ${formatPrice(customPrice)}
-
-💌 Personal Message:
-${message.trim() || "No personal message added yet."}
-
-I would like to discuss the available products, packaging and customisation options.
-
-Please contact me with the details and final pricing.
-
-Thank you!
-  `.trim();
-
-  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-
-  window.open(
-    whatsappURL,
-    "_blank",
-    "noopener,noreferrer"
-  );
-};
-
-
-const sendCorporateEnquiry = async (e) => {
-  e.preventDefault();
-
-  const form = e.currentTarget;
-
-  try {
-    await emailjs.sendForm(
-      "YOUR_SERVICE_ID",
-      "YOUR_TEMPLATE_ID",
-      form,
-      {
-        publicKey: "YOUR_PUBLIC_KEY",
-      }
-    );
-
-    setSubmitted(true);
-    form.reset();
-
-    alert("Your enquiry has been sent successfully!");
-
-  } catch (error) {
-    console.error("Email error:", error);
-    alert("Unable to send your enquiry. Please try again.");
-  }
-};
-
 // ACTUAL VINORO BROCHURE PRODUCTS
 const productData = [
   {
@@ -217,6 +155,37 @@ function Home() {
   const customPrice =
     size === "Mini" ? 1299 :
       size === "Grande" ? 3999 : 2499;
+
+  const sendCustomHamperToWhatsApp = () => {
+    const whatsappNumber = "919790578153";
+
+    const whatsappMessage = `
+Hello Vinoro Hampers! 🌿
+
+I would like to create a customised hamper.
+
+🎁 MY HAMPER DETAILS
+
+Occasion: ${occasion}
+Hamper Size: ${size}
+Starting Price: ${formatPrice(customPrice)}
+
+💌 Personal Message:
+${message.trim() || "No personal message added yet."}
+
+I would like to discuss the available products, packaging and customisation options.
+
+Please contact me with the details and final pricing.
+
+Thank you!
+    `.trim();
+
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    // Navigate in the same tab so the browser cannot block a new-window popup.
+    window.location.href = whatsappURL;
+  };
 
   const showToast = (text) => {
     setToast(text);
@@ -757,49 +726,31 @@ function Home() {
 
     <form
       className="corporate-form"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
 
         const form = e.currentTarget;
-        const formData = new FormData(form);
+        const submitButton = form.querySelector('button[type="submit"]');
 
-        const name = formData.get("name");
-        const email = formData.get("email");
-        const company = formData.get("company");
-        const quantity = formData.get("quantity");
-        const budget = formData.get("budget");
-        const message = formData.get("message");
+        try {
+          submitButton.disabled = true;
 
-        const subject = `Corporate Hamper Enquiry - ${company || name}`;
+          await emailjs.sendForm(
+            "YOUR_SERVICE_ID",
+            "YOUR_TEMPLATE_ID",
+            form,
+            { publicKey: "YOUR_PUBLIC_KEY" }
+          );
 
-        const body = `
-Hello Vinoro Hampers,
-
-I would like to enquire about corporate hampers.
-
-CUSTOMER DETAILS
-Name: ${name}
-Work Email: ${email}
-Company: ${company || "Not provided"}
-
-HAMPER REQUIREMENTS
-Quantity: ${quantity}
-Budget per Hamper: ${budget}
-
-Additional Details:
-${message || "No additional details provided."}
-
-Please contact me with further details.
-
-Thank you.
-        `.trim();
-
-        const mailtoLink =
-          `mailto:keerthivasanclg@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-        window.location.href = mailtoLink;
-
-        setSubmitted(true);
+          setSubmitted(true);
+          form.reset();
+          alert("Thank you! Your corporate enquiry has been sent.");
+        } catch (error) {
+          console.error("Email sending failed:", error);
+          alert("Unable to send your enquiry. Please check your EmailJS settings and try again.");
+        } finally {
+          submitButton.disabled = false;
+        }
       }}
     >
       <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
@@ -808,30 +759,18 @@ Thank you.
       <div className="form-row">
         <label>
           Your name
-          <input
-            name="name"
-            required
-            placeholder="Full name"
-          />
+          <input name="name" required placeholder="Full name" />
         </label>
 
         <label>
           Work email
-          <input
-            name="email"
-            required
-            type="email"
-            placeholder="name@company.com"
-          />
+          <input name="email" required type="email" placeholder="name@company.com" />
         </label>
       </div>
 
       <label>
         Company name
-        <input
-          name="company"
-          placeholder="Your organisation"
-        />
+        <input name="company" placeholder="Your organisation" />
       </label>
 
       <div className="form-row">
@@ -868,126 +807,18 @@ Thank you.
       </label>
 
       <button className="btn btn-dark" type="submit">
-        {submitted ? "Open email again" : "Send your enquiry"}
+        {submitted ? "Send another enquiry" : "Send your enquiry"}
         <ArrowRight size={14} />
       </button>
 
-      <small>
-        Your enquiry will be prepared for vinorohampers@gmail.com.
-      </small>
+      <small>Your enquiry will be sent to vinorohampers@gmail.com.</small>
+
+      {submitted && (
+        <p className="success-message">
+          Thank you! Your enquiry has been sent successfully.
+        </p>
+      )}
     </form>
-<form
-  className="corporate-form"
-  onSubmit={async (e) => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const submitButton = form.querySelector('button[type="submit"]');
-
-    try {
-      submitButton.disabled = true;
-
-      await emailjs.sendForm(
-        "YOUR_SERVICE_ID",
-        "YOUR_TEMPLATE_ID",
-        form,
-        {
-          publicKey: "YOUR_PUBLIC_KEY",
-        }
-      );
-
-      setSubmitted(true);
-      form.reset();
-
-    } catch (error) {
-      console.error("Email sending failed:", error);
-      alert("Unable to send your enquiry. Please try again.");
-    } finally {
-      submitButton.disabled = false;
-    }
-  }}
->
-  <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
-  <h3>Corporate hamper<br />enquiry</h3>
-
-  <div className="form-row">
-    <label>
-      Your name
-      <input
-        name="name"
-        required
-        placeholder="Full name"
-      />
-    </label>
-
-    <label>
-      Work email
-      <input
-        name="email"
-        required
-        type="email"
-        placeholder="name@company.com"
-      />
-    </label>
-  </div>
-
-  <label>
-    Company name
-    <input
-      name="company"
-      placeholder="Your organisation"
-    />
-  </label>
-
-  <div className="form-row">
-    <label>
-      Quantity
-      <select name="quantity" defaultValue="" required>
-        <option value="" disabled>Select quantity</option>
-        <option>10–25</option>
-        <option>26–100</option>
-        <option>101–500</option>
-        <option>500+</option>
-      </select>
-    </label>
-
-    <label>
-      Budget per hamper
-      <select name="budget" defaultValue="" required>
-        <option value="" disabled>Select budget</option>
-        <option>Under ₹1,500</option>
-        <option>₹1,500–₹3,000</option>
-        <option>₹3,000–₹5,000</option>
-        <option>₹5,000+</option>
-      </select>
-    </label>
-  </div>
-
-  <label>
-    Tell us a little more
-    <textarea
-      name="message"
-      rows="3"
-      placeholder="Occasion, delivery date, requirements..."
-    />
-  </label>
-
-  <button className="btn btn-dark" type="submit">
-    {submitted ? "Send another enquiry" : "Send your enquiry"}
-    <ArrowRight size={14} />
-  </button>
-
-  <small>
-    Your enquiry will be sent to vinorohampers@gmail.com.
-  </small>
-
-  {submitted && (
-    <p className="success-message">
-      Thank you! Your enquiry has been sent successfully.
-    </p>
-  )}
-</form>
-
   </div>
 </section>
 
