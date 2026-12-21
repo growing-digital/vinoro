@@ -38,6 +38,12 @@ const images = [
   "/images/hamper-12.jpg"
 ];
 
+const heroImages = {
+  main: "/images/hero/hero-main.jpg",
+  side1: "/images/hero/hero-side-1.jpg",
+  side2: "/images/hero/hero-side-2.jpg",
+};
+
 // ACTUAL VINORO BROCHURE PRODUCTS
 const productData = [
   {
@@ -118,6 +124,97 @@ const productData = [
     tag: "WELLNESS COLLECTION"
   }
 ];
+
+
+const newCollections = [
+  {
+    id: "green-gifting",
+    title: "The Green Gifting Collection",
+    subtitle: "JUTE WRAPPED PLANTERS",
+    image: "/images/collections/green-gifting.webp",
+    description:
+      "Thoughtful green gifts that bring a little nature into every space.",
+    products: [
+      "Single Succulent Jute Planter",
+      "Mini Succulent Garden (Mixed Succulents)",
+      "Jute Wrapped Planter with Message Tag",
+      "Customised Logo Planter",
+      "Bulk Return Gift Planters"
+    ],
+    idealFor:
+      "Return Gifts · Baby Shower & Wedding Favours · Employee Appreciation · Client Gifts · Conference & Event Giveaways · Housewarming · Festive Gifting · Corporate Desk Gifts · Eco-friendly Gifting",
+    price: "Starts from ₹249 per planter",
+    minimum: "Minimum 10 pieces. Customisation extra."
+  },
+  {
+    id: "essential-edit",
+    title: "The Essential Edit",
+    subtitle: "THOUGHTFUL CORPORATE ESSENTIALS",
+    image: "/images/collections/essential-edit.webp",
+    description:
+      "Everyday essentials, thoughtfully brought together for meaningful corporate gifting.",
+    products: [
+      "Diary",
+      "Pen",
+      "Wallet",
+      "Card Holder",
+      "Keychain",
+      "Gift Set"
+    ],
+    idealFor:
+      "Employee Joining Kits · Employee Appreciation · Conference Gifts · Seminar & Event Giveaways · Client Gifts · Dealer & Distributor Gifts · Sales Team Gifts · Festival Gifting · Corporate Events · Promotional Gifting",
+    price: "Starts from ₹99 per piece · Gift sets from ₹699",
+    minimum: "Minimum 10 pieces. Customisation extra."
+  },
+  {
+    id: "legacy-collection",
+    title: "The Legacy Collection",
+    subtitle: "CORPORATE AWARDS & RECOGNITION",
+    image: "/images/collections/legacy-collection.webp",
+    description:
+      "Celebrate achievements and recognise excellence with memorable awards.",
+    products: [
+      "Crystal Trophy",
+      "Shield Trophy",
+      "Acrylic Award",
+      "Medal",
+      "Recognition Plaque",
+      "Memento"
+    ],
+    idealFor:
+      "Annual Day · Employee Recognition · Performance Awards · Leadership Awards · Sales Achievement · Conferences · Appreciation · Retirement · Milestone Celebrations · Team Awards",
+    price: "Medals from ₹99 · Acrylic awards from ₹399",
+    minimum:
+      "Crystal and shield trophies: Price on request. Minimum 10 pieces. Customisation extra."
+  }
+];
+
+
+
+const sendCollectionEnquiry = (collection, product) => {
+  const phone = "919790578153";
+
+  const text = `
+Hello Vinoro Hampers!
+
+I am interested in your ${collection.title}.
+
+Product: ${product}
+
+Collection: ${collection.title}
+Starting Price: ${collection.price}
+Minimum Order: ${collection.minimum}
+
+Please share more details, customisation options and final pricing.
+
+Thank you!
+  `.trim();
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+  window.open(url, "_blank", "noopener,noreferrer");
+};
+
 
 const products = productData.map((product, index) => ({
   id: index + 1,
@@ -251,6 +348,9 @@ Thank you!
           <a href="#builder" onClick={() => setMenuOpen(false)}>Build a Hamper</a>
           <a href="#story" onClick={() => setMenuOpen(false)}>Our Story</a>
           <a href="#corporate" onClick={() => setMenuOpen(false)}>Corporate</a>
+          <a href="#new-collections" onClick={() => setMenuOpen(false)}>
+  Corporate Collections
+</a>
         </nav>
 
         <div className="nav-actions">
@@ -318,24 +418,28 @@ Thank you!
           </div>
 
           <div className="hero-gallery">
+
             <div className="hero-main-image">
-              <img src={images[0]} alt="Vinoro hamper" />
-              <div className="image-stamp">
-                A GIFT
-                <br /> WITH A
-                <br /><em>story</em>
-              </div>
+              <img
+                src={heroImages.main}
+                alt="Vinoro luxury hamper"
+              />
             </div>
 
             <div className="hero-side-image">
-              <img src={images[1]} alt="Gift collection" />
-              <span>THE LITTLE THINGS MATTER</span>
+              <img
+                src={heroImages.side1}
+                alt="Vinoro gift collection"
+              />
             </div>
 
             <div className="hero-side-image">
-              <img src={images[2]} alt="Curated gift box" />
-              <span>GIVE A LITTLE MORE MEANING</span>
+              <img
+                src={heroImages.side2}
+                alt="Vinoro premium gifting"
+              />
             </div>
+
           </div>
         </section>
 
@@ -454,6 +558,97 @@ Thank you!
             ))}
           </div>
         </section>
+
+
+{/* NEW CORPORATE & GREEN GIFTING COLLECTIONS */}
+
+<section className="new-collections section-wrap" id="new-collections">
+
+  <div className="section-heading">
+    <div>
+      <span className="eyebrow">MORE WAYS TO MAKE AN IMPRESSION</span>
+      <h2>Thoughtful gifts. <em>Lasting impressions.</em></h2>
+    </div>
+
+    <p>
+      From sustainable green gifting to corporate essentials
+      and prestigious recognition awards.
+    </p>
+  </div>
+
+  <div className="new-collection-grid">
+
+    {newCollections.map((collection) => (
+      <article className="new-collection-card" key={collection.id}>
+
+        <div className="new-collection-image">
+          <img
+            src={collection.image}
+            alt={collection.title}
+            loading="lazy"
+          />
+          <span>{collection.subtitle}</span>
+        </div>
+
+        <div className="new-collection-content">
+
+          <span className="eyebrow">VINORO COLLECTION</span>
+
+          <h3>{collection.title}</h3>
+
+          <p className="new-collection-description">
+            {collection.description}
+          </p>
+
+          <div className="new-collection-products">
+            <h4>THE COLLECTION INCLUDES</h4>
+
+            {collection.products.map((product, index) => (
+              <div className="new-collection-product" key={product}>
+                <span>0{index + 1}</span>
+                <b>{product}</b>
+                <button
+                  type="button"
+                  onClick={() =>
+                    sendCollectionEnquiry(collection, product)
+                  }
+                  aria-label={`Enquire about ${product}`}
+                >
+                  <MessageCircle size={15} />
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="new-collection-ideal">
+            <b>IDEAL FOR</b>
+            <p>{collection.idealFor}</p>
+          </div>
+
+          <div className="new-collection-price">
+            <span>PRICING</span>
+            <strong>{collection.price}</strong>
+            <small>{collection.minimum}</small>
+          </div>
+
+          <button
+            className="btn btn-dark new-collection-cta"
+            type="button"
+            onClick={() =>
+              sendCollectionEnquiry(collection, "Complete collection")
+            }
+          >
+            Enquire on WhatsApp
+            <MessageCircle size={16} />
+          </button>
+
+        </div>
+      </article>
+    ))}
+
+  </div>
+</section>
+
 
         {/* GIFT MESSAGE */}
         <section className="message-section">
@@ -693,134 +888,134 @@ Thank you!
         </section>
 
         {/* CORPORATE GIFTING */}
-       
-<section className="corporate-section" id="corporate">
-  <div className="corporate-layout section-wrap">
-    <div className="corporate-copy">
-      <span className="eyebrow">A THOUGHTFUL WAY TO SAY THANK YOU</span>
-      <h2>
-        Purposeful gifting.
-        <br /><em>Exceptional connections.</em>
-      </h2>
-      <p>
-        Make your brand part of someone's favourite moment.
-        Thoughtfully curated corporate hampers for teams,
-        clients and the people who make your business what it is.
-      </p>
 
-      <div className="benefits">
-        <span><Check /> Custom branding &amp; notes</span>
-        <span><Check /> Bulk gifting made easy</span>
-        <span><Check /> Curated to your budget</span>
-        <span><Check /> Delivered with care</span>
-      </div>
+        <section className="corporate-section" id="corporate">
+          <div className="corporate-layout section-wrap">
+            <div className="corporate-copy">
+              <span className="eyebrow">A THOUGHTFUL WAY TO SAY THANK YOU</span>
+              <h2>
+                Purposeful gifting.
+                <br /><em>Exceptional connections.</em>
+              </h2>
+              <p>
+                Make your brand part of someone's favourite moment.
+                Thoughtfully curated corporate hampers for teams,
+                clients and the people who make your business what it is.
+              </p>
 
-      <div className="bulk-note">
-        <b>10–1000+</b>
-        <span>
-          One meaningful gift or a thousand.
-          <br />We'll make every one feel personal.
-        </span>
-      </div>
-    </div>
+              <div className="benefits">
+                <span><Check /> Custom branding &amp; notes</span>
+                <span><Check /> Bulk gifting made easy</span>
+                <span><Check /> Curated to your budget</span>
+                <span><Check /> Delivered with care</span>
+              </div>
 
-    <form
-      className="corporate-form"
-      onSubmit={async (e) => {
-        e.preventDefault();
+              <div className="bulk-note">
+                <b>10–1000+</b>
+                <span>
+                  One meaningful gift or a thousand.
+                  <br />We'll make every one feel personal.
+                </span>
+              </div>
+            </div>
 
-        const form = e.currentTarget;
-        const submitButton = form.querySelector('button[type="submit"]');
+            <form
+              className="corporate-form"
+              onSubmit={async (e) => {
+                e.preventDefault();
 
-        try {
-          submitButton.disabled = true;
+                const form = e.currentTarget;
+                const submitButton = form.querySelector('button[type="submit"]');
 
-          await emailjs.sendForm(
-            "YOUR_SERVICE_ID",
-            "YOUR_TEMPLATE_ID",
-            form,
-            { publicKey: "YOUR_PUBLIC_KEY" }
-          );
+                try {
+                  submitButton.disabled = true;
 
-          setSubmitted(true);
-          form.reset();
-          alert("Thank you! Your corporate enquiry has been sent.");
-        } catch (error) {
-          console.error("Email sending failed:", error);
-          alert("Unable to send your enquiry. Please check your EmailJS settings and try again.");
-        } finally {
-          submitButton.disabled = false;
-        }
-      }}
-    >
-      <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
-      <h3>Corporate hamper<br />enquiry</h3>
+                  await emailjs.sendForm(
+                    "YOUR_SERVICE_ID",
+                    "YOUR_TEMPLATE_ID",
+                    form,
+                    { publicKey: "YOUR_PUBLIC_KEY" }
+                  );
 
-      <div className="form-row">
-        <label>
-          Your name
-          <input name="name" required placeholder="Full name" />
-        </label>
+                  setSubmitted(true);
+                  form.reset();
+                  alert("Thank you! Your corporate enquiry has been sent.");
+                } catch (error) {
+                  console.error("Email sending failed:", error);
+                  alert("Unable to send your enquiry. Please check your EmailJS settings and try again.");
+                } finally {
+                  submitButton.disabled = false;
+                }
+              }}
+            >
+              <span className="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
+              <h3>Corporate hamper<br />enquiry</h3>
 
-        <label>
-          Work email
-          <input name="email" required type="email" placeholder="name@company.com" />
-        </label>
-      </div>
+              <div className="form-row">
+                <label>
+                  Your name
+                  <input name="name" required placeholder="Full name" />
+                </label>
 
-      <label>
-        Company name
-        <input name="company" placeholder="Your organisation" />
-      </label>
+                <label>
+                  Work email
+                  <input name="email" required type="email" placeholder="name@company.com" />
+                </label>
+              </div>
 
-      <div className="form-row">
-        <label>
-          Quantity
-          <select name="quantity" defaultValue="" required>
-            <option value="" disabled>Select quantity</option>
-            <option>10–25</option>
-            <option>26–100</option>
-            <option>101–500</option>
-            <option>500+</option>
-          </select>
-        </label>
+              <label>
+                Company name
+                <input name="company" placeholder="Your organisation" />
+              </label>
 
-        <label>
-          Budget per hamper
-          <select name="budget" defaultValue="" required>
-            <option value="" disabled>Select budget</option>
-            <option>Under ₹1,500</option>
-            <option>₹1,500–₹3,000</option>
-            <option>₹3,000–₹5,000</option>
-            <option>₹5,000+</option>
-          </select>
-        </label>
-      </div>
+              <div className="form-row">
+                <label>
+                  Quantity
+                  <select name="quantity" defaultValue="" required>
+                    <option value="" disabled>Select quantity</option>
+                    <option>10–25</option>
+                    <option>26–100</option>
+                    <option>101–500</option>
+                    <option>500+</option>
+                  </select>
+                </label>
 
-      <label>
-        Tell us a little more
-        <textarea
-          name="message"
-          rows="3"
-          placeholder="Occasion, delivery date, requirements..."
-        />
-      </label>
+                <label>
+                  Budget per hamper
+                  <select name="budget" defaultValue="" required>
+                    <option value="" disabled>Select budget</option>
+                    <option>Under ₹1,500</option>
+                    <option>₹1,500–₹3,000</option>
+                    <option>₹3,000–₹5,000</option>
+                    <option>₹5,000+</option>
+                  </select>
+                </label>
+              </div>
 
-      <button className="btn btn-dark" type="submit">
-        {submitted ? "Send another enquiry" : "Send your enquiry"}
-        <ArrowRight size={14} />
-      </button>
+              <label>
+                Tell us a little more
+                <textarea
+                  name="message"
+                  rows="3"
+                  placeholder="Occasion, delivery date, requirements..."
+                />
+              </label>
 
-      <small>Your enquiry will be sent to vinorohampers@gmail.com.</small>
+              <button className="btn btn-dark" type="submit">
+                {submitted ? "Send another enquiry" : "Send your enquiry"}
+                <ArrowRight size={14} />
+              </button>
 
-      {submitted && (
-        <p className="success-message">
-          Thank you! Your enquiry has been sent successfully.
-        </p>
-      )}
-    </form>
-  </div>
-</section>
+              <small>Your enquiry will be sent to vinorohampers@gmail.com.</small>
+
+              {submitted && (
+                <p className="success-message">
+                  Thank you! Your enquiry has been sent successfully.
+                </p>
+              )}
+            </form>
+          </div>
+        </section>
 
         {/* BRAND STORY */}
         <section className="story section-wrap" id="story">
@@ -905,17 +1100,17 @@ Thank you!
         <div className="footer-main section-wrap">
           <div className="footer-brand">
             <div className="brand-logo">
-  <img
-    src="/images/vinoro-logo.webp"
-    alt="Vinoro Hampers Logo"
-    className="brand-logo-image"
-  />
+              <img
+                src="/images/vinoro-logo.webp"
+                alt="Vinoro Hampers Logo"
+                className="brand-logo-image"
+              />
 
-  <div className="brand-text">
-    <h1 style={{ color: "#ffffff" }}>Vinoro Hampers</h1>
-    <p>ROOTED IN TAMIL NADU</p>
-  </div>
-</div>
+              <div className="brand-text">
+                <h1 style={{ color: "#ffffff" }}>Vinoro Hampers</h1>
+                <p>ROOTED IN TAMIL NADU</p>
+              </div>
+            </div>
 
             <h2>Gift with Vinoro.<br /><em>Let your gift say more.</em></h2>
             <p>
@@ -943,8 +1138,8 @@ Thank you!
             </div>
             <div>
               <b>GET IN TOUCH</b>
-              <a href="mailto:hello@vinoro.in"><Mail /> hello@vinoro.in</a>
-              <a href="tel:+919876543210"><Phone /> +91 98765 43210</a>
+              <a href="mailto:hello@vinoro.in"><Mail />vinorohampers@gmail.com</a>
+              <a href="tel:+919876543210"><Phone /> +919790578153 </a>
               <a href="#home">Tamil Nadu, India</a>
               <a href="#instagram"><Instagram /> Instagram</a>
             </div>
