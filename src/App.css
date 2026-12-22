@@ -3875,3 +3875,26 @@ em {
     padding: 17px;
   }
 }
+
+/* PRODUCT PRICE WITH MRP */
+
+.product-price {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product-price del {
+  color: #999;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.product-price b {
+  color: #263c2d;
+  font-size: 15px;
+  font-weight: 700;
+}
