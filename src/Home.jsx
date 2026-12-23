@@ -542,13 +542,13 @@ Thank you!
           </div>
 
           <div className="highlight">
-            <h3>24–48 hrs</h3>
+            <h3>Dispatch in 4–5 working days</h3>
             <b>Personalised gifting</b>
             <span>Made just for you</span>
           </div>
 
           <div className="highlight">
-            <h3>Pan-India</h3>
+            <h3>Chennai delivery. Pan-India for 30+ hampers</h3>
             <b>Delivery available</b>
             <span>From us, with care</span>
           </div>
@@ -985,7 +985,7 @@ Thank you!
           </span>
 
           <h2>
-            Everyone gets the baby.
+            Everyone gifts the baby.
             <br />
             <em>Vinoro gifts the mother.</em>
           </h2>
