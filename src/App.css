@@ -6283,3 +6283,42 @@ body {
     margin-top: 0 !important;
   }
 }
+
+/* =====================================================
+   RESTORE ORIGINAL MOBILE PRODUCT GRID — TWO CARDS PER ROW
+   Keep the same two-column product layout on all phones.
+===================================================== */
+@media (max-width: 850px) {
+  .website .product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .website .product-card {
+    min-width: 0;
+  }
+
+  .website .product-image {
+    height: clamp(135px, 42vw, 190px) !important;
+  }
+
+  .website .product-info {
+    padding: 10px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .website .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .website .product-image {
+    height: 140px !important;
+  }
+
+  .website .product-info h3 {
+    font-size: 13px !important;
+  }
+}
