@@ -44,6 +44,10 @@ const heroImages = {
   side2: "/images/hero/hero-side-2.jpg"
 };
 
+
+
+
+
 // ACTUAL VINORO BROCHURE PRODUCTS
 // Add mrp only when you have a genuine previous price.
 const productData = [
@@ -346,12 +350,17 @@ Thank you!
         <span>MADE WITH LOVE IN TAMIL NADU · FREE GIFT NOTE</span>
       </div>
 
-      {/* NAVIGATION */}
+      {/* RESPONSIVE NAVIGATION */}
       <header className="navbar">
-        <div className="brand-logo">
+        <a
+          href="#home"
+          className="brand-logo"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Vinoro Hampers home"
+        >
           <img
             src="/images/vinoro-logo.webp"
-            alt="Vinoro Hampers Logo"
+            alt="Vinoro Hampers"
             className="brand-logo-image"
           />
 
@@ -359,32 +368,45 @@ Thank you!
             <h1>Vinoro Hampers</h1>
             <p>ROOTED IN TAMIL NADU</p>
           </div>
-        </div>
+        </a>
 
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a href="#home" onClick={() => setMenuOpen(false)}>
+        <nav
+          id="main-navigation"
+          className={menuOpen ? "nav-links open" : "nav-links"}
+        >
+          <a href="#home" onClick={() => scrollTo("home")}>
             Home
           </a>
 
-          <a href="#collection" onClick={() => setMenuOpen(false)}>
+          <a href="#collection" onClick={() => scrollTo("collection")}>
             Shop Hampers
           </a>
 
-          <a href="#builder" onClick={() => setMenuOpen(false)}>
+          <a href="#builder" onClick={() => scrollTo("builder")}>
             Build a Hamper
           </a>
 
-          <a href="#story" onClick={() => setMenuOpen(false)}>
+          <a href="#story" onClick={() => scrollTo("story")}>
             Our Story
           </a>
 
-          <a href="#corporate" onClick={() => setMenuOpen(false)}>
+          <a href="#corporate" onClick={() => scrollTo("corporate")}>
             Corporate
           </a>
 
-          <a href="#new-collections" onClick={() => setMenuOpen(false)}>
-            Corporate Collections
+          <a
+            href="#new-collections"
+            onClick={() => scrollTo("new-collections")}
+          >
+            Collections
           </a>
+
+          <button
+            className="mobile-nav-cta"
+            onClick={() => scrollTo("collection")}
+          >
+            Explore Gifts <ArrowUpRight size={15} />
+          </button>
         </nav>
 
         <div className="nav-actions">
@@ -392,27 +414,31 @@ Thank you!
             className="nav-cta"
             onClick={() => scrollTo("collection")}
           >
-            Explore gifts <ArrowUpRight size={14} />
+            Explore Gifts <ArrowUpRight size={15} />
           </button>
 
           <button
             className="cart-button"
             onClick={() => navigate("/bag")}
-            aria-label="Open shopping bag"
+            aria-label={`Open shopping bag, ${cartCount} items`}
           >
-            <ShoppingBag size={16} />
-            {cartCount}
+            <ShoppingBag size={18} />
+            <span>{cartCount}</span>
           </button>
 
           <button
+            type="button"
             className="menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
+            onClick={() => setMenuOpen((previous) => !previous)}
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
           >
-            {menuOpen ? <X /> : <Menu />}
+            {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
         </div>
       </header>
+
 
       <main>
 
@@ -434,6 +460,23 @@ Thank you!
               beautiful finds, local treasures and the joy of giving.
               Every detail has a little story to tell.
             </p>
+            {/* HERO TRUST HIGHLIGHTS */}
+            <div className="hero-trust-highlights">
+              <div className="trust-item">
+                <span className="trust-icon">✓</span>
+                <span>10+ Custom Logo Branding</span>
+              </div>
+
+              <div className="trust-item">
+                <span className="trust-icon">✓</span>
+                <span>30+ Pan-India Bulk Delivery</span>
+              </div>
+
+              <div className="trust-item">
+                <span className="trust-icon">✓</span>
+                <span>4–5 Days Std. · 6–7 Days Branded</span>
+              </div>
+            </div>
 
             <div className="hero-buttons">
               <button
