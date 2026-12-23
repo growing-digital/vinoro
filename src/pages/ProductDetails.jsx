@@ -625,6 +625,13 @@ Thank you!
 
           <div className="product-details-divider" />
 
+          <p className="product-details-description">
+  {product.description}
+</p>
+<div className="minimum-order-notice">
+  <strong>Minimum 10 hampers</strong>
+</div>
+
           {/* QUANTITY */}
 
           <div className="product-quantity-area">

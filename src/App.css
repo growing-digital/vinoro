@@ -5178,3 +5178,1108 @@ body {
     font-size: 14px;
   }
 }
+
+
+/* =========================================
+   MINIMUM ORDER NOTICE
+========================================= */
+
+.minimum-order-notice {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  margin: 18px 0 22px;
+  background: #eee9dc;
+  border-left: 4px solid #bd925c;
+  border-radius: 3px;
+}
+
+.minimum-order-notice strong {
+  color: #103f29;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* Product details spacing */
+.product-details-info .minimum-order-notice {
+  margin: 18px 0 22px;
+}
+
+/* Shopping bag notice */
+.bag-minimum-notice {
+  margin: 25px 0 0;
+  border-left-width: 4px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .minimum-order-notice {
+    min-height: 52px;
+    padding: 12px 15px;
+    margin: 15px 0 18px;
+  }
+
+  .minimum-order-notice strong {
+    font-size: 14px;
+  }
+
+  .bag-minimum-notice {
+    margin-top: 20px;
+  }
+}
+
+
+
+/* =========================================
+   VINORO — MOBILE NAVBAR FIX
+========================================= */
+
+@media (max-width: 650px) {
+
+  .topbar {
+    min-height: 27px;
+    padding: 6px 12px;
+    justify-content: center;
+    text-align: center;
+    font-size: 8px;
+  }
+
+  .topbar span:last-child {
+    display: none;
+  }
+
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    background: #fbf8ef;
+    box-sizing: border-box;
+  }
+
+  /* BRAND */
+  .navbar .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex: 1;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .navbar .brand-logo-image {
+    width: 39px;
+    height: 39px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .navbar .brand-text {
+    min-width: 0;
+  }
+
+  .navbar .brand-text h1 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .navbar .brand-text p {
+    margin: 4px 0 0;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+  }
+
+  /* RIGHT SIDE ICONS */
+  .navbar .nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+
+  .navbar .nav-cta {
+    display: none !important;
+  }
+
+  .navbar .cart-button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 12px;
+  }
+
+  .navbar .cart-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .navbar .menu-button {
+    width: 39px;
+    height: 39px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e5dfd2;
+    border-radius: 50%;
+    background: transparent;
+    color: #103f29;
+    flex-shrink: 0;
+  }
+
+  /* MOBILE DROPDOWN */
+  .navbar .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-height: calc(100vh - 95px);
+    overflow-y: auto;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 12px 20px 20px;
+    margin: 0;
+
+    background: #fbf8ef;
+    border-top: 1px solid #e8e1d5;
+    box-shadow: 0 14px 25px rgba(25, 45, 30, 0.12);
+
+    box-sizing: border-box;
+  }
+
+  .navbar .nav-links.open {
+    display: flex;
+  }
+
+  .navbar .nav-links a {
+    width: 100%;
+    padding: 14px 2px;
+
+    display: block;
+
+    color: #173d2e;
+    font-size: 14px;
+    font-weight: 600;
+
+    border-bottom: 1px solid #eae4d8;
+    box-sizing: border-box;
+  }
+
+  .navbar .mobile-nav-cta {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 15px;
+    padding: 12px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    background: #103f29;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+
+  .navbar {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  .navbar .brand-logo {
+    gap: 5px;
+  }
+
+  .navbar .brand-logo-image {
+    width: 33px;
+    height: 33px;
+  }
+
+  .navbar .brand-text h1 {
+    font-size: 16px;
+  }
+
+  .navbar .brand-text p {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+
+  .navbar .nav-actions {
+    gap: 5px;
+  }
+
+  .navbar .cart-button,
+  .navbar .menu-button {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+
+
+/* =====================================================
+   FINAL RESPONSIVE + STICKY NAVBAR OVERRIDES
+   Appended to preserve the existing Vinoro page styling.
+===================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Do not let the website wrapper trap sticky navigation. */
+.website {
+  overflow: visible !important;
+  overflow-x: clip !important;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Keep the navigation visible while scrolling. */
+.website .navbar {
+  position: sticky !important;
+  top: 0 !important;
+  left: auto;
+  right: auto;
+  width: 100%;
+  min-height: 76px;
+  height: 76px;
+  z-index: 1000 !important;
+  background: rgba(251, 249, 244, 0.97);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e9e5db;
+  box-shadow: 0 5px 18px rgba(20, 45, 30, 0.06);
+}
+
+/* Desktop navigation spacing */
+.website .navbar .nav-links {
+  gap: clamp(12px, 1.8vw, 25px);
+}
+
+.website .navbar .nav-links a {
+  white-space: nowrap;
+}
+
+.website .navbar .nav-actions {
+  flex-shrink: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .website .navbar {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .website .navbar > .logo {
+    width: 165px;
+    height: 62px;
+  }
+
+  .website .navbar .nav-links {
+    gap: 12px;
+  }
+
+  .website .navbar .nav-links a {
+    font-size: 11px;
+  }
+
+  .website .navbar .nav-cta {
+    font-size: 11px;
+  }
+}
+
+/* Mobile navigation: compact header + dropdown menu */
+@media (max-width: 700px) {
+  .website .navbar {
+    height: 66px;
+    min-height: 66px;
+    padding: 6px 14px;
+    gap: 8px;
+  }
+
+  .website .navbar > .logo {
+    width: min(155px, 48vw);
+    height: 52px;
+    min-width: 0;
+  }
+
+  .website .navbar .nav-links {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: calc(100dvh - 66px);
+    overflow-y: auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 10px 18px 18px;
+    margin: 0;
+    background: #fbf9f4;
+    border-top: 1px solid #e9e5db;
+    box-shadow: 0 14px 25px rgba(25, 45, 30, 0.13);
+    z-index: 1001;
+  }
+
+  .website .navbar .nav-links.open {
+    display: flex !important;
+  }
+
+  .website .navbar .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 13px 2px;
+    border-bottom: 1px solid #eae4d8;
+    color: #173d2e;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: normal;
+  }
+
+  .website .navbar .mobile-nav-cta {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 11px 14px;
+    border: 0;
+    background: #103f29;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .website .navbar .nav-actions {
+    margin-left: auto;
+    gap: 7px;
+  }
+
+  .website .navbar .nav-cta {
+    display: none;
+  }
+
+  .website .navbar .cart-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+
+  .website .navbar .cart-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .website .navbar .menu-button {
+    display: flex !important;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #e3dfd4;
+    border-radius: 50%;
+    background: transparent;
+    color: #103f29;
+  }
+
+  /* Hero becomes shorter and stacks cleanly on phones. */
+  .website .hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    min-height: 0;
+    padding-top: 34px;
+    padding-bottom: 38px;
+  }
+
+  .website .hero h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.08;
+  }
+
+  .website .hero-content > p {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 14px 0 17px;
+  }
+
+  .website .hero-gallery {
+    height: clamp(220px, 62vw, 300px);
+    padding-right: 0;
+    gap: 7px;
+  }
+
+  .website .hero-note {
+    margin-top: 18px;
+  }
+
+  .website .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 5%;
+  }
+
+  .website .highlight {
+    min-height: 68px;
+    padding: 10px;
+  }
+
+  .website .highlight h3 {
+    font-size: 15px;
+  }
+
+  .website .highlight b,
+  .website .highlight span {
+    font-size: 10px;
+  }
+
+  .website .section-wrap {
+    width: 90%;
+  }
+
+  .website .collection,
+  .website .builder {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .website .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .website .product-image {
+    height: 190px;
+  }
+
+  .website .product-info {
+    padding: 11px;
+  }
+
+  .website .product-info h3,
+  .website .featured-card h3 {
+    font-size: 15px;
+  }
+
+  .website .product-info > p {
+    font-size: 11px;
+  }
+
+  .website .message-layout,
+  .website .builder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .website .message-layout {
+    padding: 18px;
+  }
+
+  .website .builder-summary {
+    position: static;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .website .navbar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .website .navbar > .logo {
+    width: min(140px, 44vw);
+    height: 48px;
+  }
+
+  .website .navbar .nav-actions {
+    gap: 5px;
+  }
+
+  .website .navbar .cart-button,
+  .website .navbar .menu-button {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+  }
+
+  .website .hero {
+    padding-top: 26px;
+    padding-bottom: 30px;
+    gap: 20px;
+  }
+
+  .website .hero-gallery {
+    height: 225px;
+  }
+
+  .website .hero-buttons .btn {
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+
+  .website .product-grid {
+    gap: 9px;
+  }
+
+  .website .product-image {
+    height: 155px;
+  }
+
+  .website .product-meta {
+    font-size: 8px;
+  }
+
+  .website .product-meta b {
+    font-size: 12px;
+  }
+
+  .website .product-info h3 {
+    font-size: 14px;
+  }
+}
+
+/* Very narrow phones: allow one-column product cards for readability. */
+@media (max-width: 340px) {
+  .website .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .website .product-image {
+    height: 220px;
+  }
+}
+
+/* =====================================================
+   VINORO HOME JSX — FINAL MATCHING OVERRIDES
+   These rules target the exact class names in Home.jsx.
+===================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  overflow-x: clip;
+}
+
+.website {
+  overflow: visible !important;
+  overflow-x: clip !important;
+  background: var(--cream, #f7f3ea);
+}
+
+/* Sticky navigation: the announcement bar scrolls away naturally. */
+.website > .navbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10000 !important;
+  width: 100%;
+  min-height: 76px;
+  height: 76px;
+  box-sizing: border-box;
+  background: rgba(251, 249, 244, .98);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 5px 20px rgba(16, 63, 41, .08);
+}
+
+.website > .navbar .brand-logo {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.website > .navbar .nav-links {
+  min-width: 0;
+}
+
+.website > .navbar .nav-links a {
+  white-space: nowrap;
+}
+
+/* Hero trust items from the supplied JSX. */
+.website .hero-trust-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+  max-width: 760px;
+  margin: 22px 0 25px;
+}
+
+.website .trust-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 1px solid #e8e1d2;
+  border-radius: 10px;
+  background: #f7f4eb;
+  color: #344b39;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.website .trust-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c6a875;
+  border-radius: 50%;
+  color: #a9854d;
+  font-size: 11px;
+}
+
+/* Product card price alignment. */
+.website .product-price {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.website .product-price del {
+  color: #96968b;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.website .product-price b {
+  color: #183d2b;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.website .product-image[role="button"],
+.website .product-info h3[role="button"],
+.website .featured-card {
+  cursor: pointer;
+}
+
+/* Corporate collection cards. */
+.website .new-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.website .new-collection-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e9e3d7;
+  border-radius: 8px;
+  background: #fffefa;
+}
+
+.website .new-collection-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.website .new-collection-price {
+  margin-top: auto;
+}
+
+/* Tablet layout. */
+@media (max-width: 1050px) {
+  .website > .navbar {
+    padding-left: 3%;
+    padding-right: 3%;
+    gap: 10px;
+  }
+
+  .website > .navbar .brand-logo-image {
+    width: 44px;
+    height: 44px;
+  }
+
+  .website > .navbar .brand-text h1 {
+    font-size: 18px;
+  }
+
+  .website > .navbar .brand-text p {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .website > .navbar .nav-links {
+    gap: 10px;
+  }
+
+  .website > .navbar .nav-links a {
+    font-size: 10px;
+  }
+
+  .website > .navbar .nav-cta {
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .website .hero {
+    width: 94%;
+    grid-template-columns: .88fr 1.12fr;
+    gap: 22px;
+  }
+
+  .website .hero-gallery {
+    height: 430px;
+  }
+
+  .website .new-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile navigation and compact hero. */
+@media (max-width: 850px) {
+  html {
+    scroll-padding-top: 74px;
+  }
+
+  .website > .navbar {
+    min-height: 68px;
+    height: 68px;
+    padding: 7px 13px;
+    gap: 7px;
+  }
+
+  .website > .navbar .brand-logo {
+    gap: 7px;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .website > .navbar .brand-logo-image {
+    width: 40px;
+    height: 40px;
+  }
+
+  .website > .navbar .brand-text h1 {
+    font-size: clamp(15px, 4vw, 19px);
+    white-space: nowrap;
+  }
+
+  .website > .navbar .brand-text p {
+    font-size: 6px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .website > .navbar .nav-cta {
+    display: none !important;
+  }
+
+  .website > .navbar .nav-actions {
+    flex-shrink: 0;
+    gap: 7px;
+  }
+
+  .website > .navbar .cart-button,
+  .website > .navbar .menu-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .website > .navbar .cart-button {
+    gap: 3px;
+    font-size: 11px;
+  }
+
+  .website > .navbar .menu-button {
+    border: 1px solid #e3dfd4;
+    background: transparent;
+    color: #103f29;
+  }
+
+  .website > .navbar .nav-links {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px 18px;
+    margin: 0;
+    background: #fbf9f4;
+    border-top: 1px solid #e9e5db;
+    box-shadow: 0 14px 25px rgba(25, 45, 30, .13);
+  }
+
+  .website > .navbar .nav-links.open {
+    display: flex !important;
+  }
+
+  .website > .navbar .nav-links a {
+    width: 100%;
+    padding: 13px 2px;
+    border-bottom: 1px solid #eae4d8;
+    color: #173d2e;
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .website > .navbar .mobile-nav-cta {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 24px;
+    background: #103f29;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .website .hero {
+    width: 90%;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: 0;
+    padding-top: 32px;
+    padding-bottom: 35px;
+  }
+
+  .website .hero h1 {
+    font-size: clamp(37px, 9vw, 50px);
+    line-height: 1.04;
+  }
+
+  .website .hero-trust-highlights {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin: 18px 0 21px;
+  }
+
+  .website .trust-item {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .website .hero-gallery {
+    width: 100%;
+    height: clamp(220px, 60vw, 310px);
+    gap: 7px;
+    padding: 0;
+  }
+
+  .website .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .website .new-collections {
+    padding-top: 48px;
+    padding-bottom: 50px;
+  }
+
+  .website .new-collection-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .website .new-collection-image {
+    height: 220px;
+  }
+
+  .website .new-collection-content {
+    padding: 18px;
+  }
+
+  .website .new-collection-description {
+    min-height: 0;
+  }
+
+  .website .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .website .product-image {
+    height: clamp(145px, 43vw, 205px);
+  }
+
+  .website .product-info {
+    padding: 10px;
+  }
+
+  .website .product-info h3 {
+    font-size: 15px;
+  }
+
+  .website .product-meta {
+    gap: 5px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .website .product-meta > span {
+    font-size: 8px;
+  }
+
+  .website .product-price b {
+    font-size: 12px;
+  }
+
+  .website .product-price del {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 390px) {
+  .website > .navbar {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .website > .navbar .brand-logo-image {
+    width: 34px;
+    height: 34px;
+  }
+
+  .website > .navbar .brand-text h1 {
+    font-size: 15px;
+  }
+
+  .website > .navbar .brand-text p {
+    font-size: 5.5px;
+    letter-spacing: .8px;
+  }
+
+  .website > .navbar .nav-actions {
+    gap: 5px;
+  }
+
+  .website > .navbar .cart-button,
+  .website > .navbar .menu-button {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .website .hero {
+    padding-top: 25px;
+    padding-bottom: 28px;
+  }
+
+  .website .hero-gallery {
+    height: 225px;
+  }
+
+  .website .product-grid {
+    gap: 8px;
+  }
+
+  .website .product-image {
+    height: 145px;
+  }
+
+  .website .product-info h3 {
+    font-size: 13px;
+  }
+
+  .website .product-footer {
+    gap: 5px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 340px) {
+  .website .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .website .product-image {
+    height: 220px;
+  }
+}
+
+/* REMOVE OLD FIXED-NAV SPACER: navbar is sticky, so no top offset is needed. */
+.website {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+@media (max-width: 850px) {
+  .website {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+}

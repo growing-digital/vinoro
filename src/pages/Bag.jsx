@@ -107,18 +107,15 @@ Thank you!
 
       <main className="bag-main">
 
-        <div className="bag-heading">
-          <span className="eyebrow">
-            YOUR VINORO SELECTION
-          </span>
+       <div className="bag-heading">
+  <p className="eyebrow">YOUR VINORO SELECTION</p>
+  <h1>Your gifting <em>bag.</em></h1>
+  <p>Every thoughtful pick, gathered in one place.</p>
+</div>
 
-          <h1>Your gifting <em>bag.</em></h1>
-
-          <p>
-            Every thoughtful pick, gathered in one place.
-          </p>
-        </div>
-
+<div className="minimum-order-notice bag-minimum-notice">
+  <strong>Minimum 10 hampers</strong>
+</div>
         {cart.length === 0 ? (
 
           <div className="empty-bag">
