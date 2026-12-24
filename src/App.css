@@ -6324,6 +6324,57 @@ body {
 }
 
 
+/* VINORO PRODUCT PRICE / MRP VISIBILITY FIX */
+.website .product-info .product-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.website .product-info .product-price {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+}
+.website .product-info .product-price del {
+  display: inline-block !important;
+  color: #8d8d82 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: line-through !important;
+  text-decoration-thickness: 1.5px !important;
+  opacity: 1 !important;
+}
+.website .product-info .product-price b {
+  display: inline-block !important;
+  color: #173d2b !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+@media (max-width: 600px) {
+  .website .product-info .product-meta { gap: 4px !important; }
+  .website .product-info .product-price { gap: 4px !important; }
+  .website .product-info .product-price del { font-size: 11px !important; }
+  .website .product-info .product-price b { font-size: 13px !important; }
+}
+
+/* Privacy policy content */
+.website .privacy-content {
+  max-width: 900px;
+  margin: 28px auto 0;
+  padding: clamp(20px, 4vw, 38px);
+  background: #f7f3eb;
+  border: 1px solid rgba(35, 61, 43, .12);
+  border-radius: 20px;
+}
+.website .privacy-content h3 { color: #173d2b; margin: 20px 0 8px; }
+.website .privacy-content h3:first-child { margin-top: 0; }
+.website .privacy-content p { color: #66665d; line-height: 1.75; margin: 0; }
+.website .privacy-content a { color: #173d2b; text-decoration: underline; }
+
 /* VINORO FAQ SECTION */
 .faq-section {
   padding-top: 76px;
@@ -6424,4 +6475,25 @@ body {
   .faq-question { font-size: 16px; }
   .faq-help-card { border-radius: 19px; }
   .faq-whatsapp-btn { width: 100%; }
+}
+
+
+/* HERO QUOTE */
+/* Vinoro hero quote — tagline below the main hero heading */
+.hero-content .hero-quote {
+  margin: 18px 0 12px;
+  color: #17452f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(21px, 2vw, 27px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  .hero-content .hero-quote {
+    margin: 14px 0 10px;
+    font-size: 22px;
+  }
 }
