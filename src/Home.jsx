@@ -293,6 +293,10 @@ Thank you!
               Crafted for <em>meaning.</em>
             </h1>
 
+            <p className="hero-quote">
+              “We don't gift occasions. We gift people.”
+            </p>
+
             <p>
               Thoughtfully curated hampers that bring together
               beautiful finds, local treasures and the joy of giving.

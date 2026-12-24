@@ -6426,3 +6426,22 @@ body {
   .faq-help-card { border-radius: 19px; }
   .faq-whatsapp-btn { width: 100%; }
 }
+
+/* Vinoro hero quote — tagline below the main hero heading */
+.hero-content .hero-quote {
+  margin: 18px 0 12px;
+  color: #17452f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(19px, 2vw, 25px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  .hero-content .hero-quote {
+    margin: 14px 0 10px;
+    font-size: 20px;
+  }
+}
