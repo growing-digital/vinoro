@@ -6322,3 +6322,107 @@ body {
     font-size: 13px !important;
   }
 }
+
+
+
+/* VINORO FAQ SECTION */
+.faq-section {
+  padding-top: 76px;
+  padding-bottom: 82px;
+  border-top: 1px solid rgba(34, 65, 45, 0.16);
+}
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  gap: 44px;
+  align-items: start;
+}
+.faq-intro > .eyebrow { color: #ad8b62; letter-spacing: 0.18em; }
+.faq-intro h2 {
+  margin: 12px 0 10px;
+  color: #123d29;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  line-height: 1.08;
+}
+.faq-intro > p {
+  margin: 0;
+  color: #77736d;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.faq-help-card {
+  margin-top: 26px;
+  padding: 26px 28px;
+  border: 1px solid rgba(34, 65, 45, 0.14);
+  border-radius: 25px;
+  background: #f2eee3;
+}
+.faq-help-eyebrow {
+  color: #ad8b62;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.faq-help-card p { margin: 18px 0; color: #183e2c; line-height: 1.65; }
+.faq-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #10442b;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: transform .2s ease, background .2s ease;
+}
+.faq-whatsapp-btn:hover { transform: translateY(-2px); background: #17613c; }
+.faq-whatsapp-btn svg { font-size: 17px; color: #42d77d; }
+.faq-list { display: grid; gap: 12px; }
+.faq-item {
+  overflow: hidden;
+  border: 1px solid #dedbd1;
+  border-radius: 20px;
+  background: rgba(255,255,255,.38);
+  transition: border-color .2s ease, background .2s ease;
+}
+.faq-item.active { background: rgba(255,255,255,.58); border-color: #d7d2c5; }
+.faq-question {
+  width: 100%;
+  min-height: 68px;
+  padding: 18px 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 0;
+  background: transparent;
+  color: #153f2b;
+  text-align: left;
+  cursor: pointer;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.faq-toggle { flex: 0 0 auto; color: #ad8b62; font-family: Arial, sans-serif; font-size: 23px; font-weight: 400; }
+.faq-answer { padding: 0 23px 20px; }
+.faq-answer p { margin: 0; color: #77736d; font-size: 15px; line-height: 1.65; }
+@media (max-width: 800px) {
+  .faq-section { padding-top: 52px; padding-bottom: 58px; }
+  .faq-layout { grid-template-columns: 1fr; gap: 28px; }
+  .faq-help-card { margin-top: 20px; padding: 22px; }
+  .faq-question { min-height: 62px; padding: 16px 18px; font-size: 18px; }
+  .faq-answer { padding: 0 18px 18px; }
+  .faq-answer p { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .faq-question { font-size: 16px; }
+  .faq-help-card { border-radius: 19px; }
+  .faq-whatsapp-btn { width: 100%; }
+}
